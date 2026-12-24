@@ -311,7 +311,10 @@
         if (state !== 'play') start();
     }
 
-    canvas.addEventListener('pointerdown', function (e) { e.preventDefault(); canvas.focus(); primary(); });
+    canvas.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse') return; // touch is handled by touchstart below
+        e.preventDefault(); canvas.focus(); primary();
+    });
 
     document.addEventListener('pointerdown', function (e) {
         if (!focused) return;
@@ -333,27 +336,49 @@
         if (k === 'ArrowRight' || k === 'd' || k === 'D') input.right = false;
     });
 
-    // On-screen buttons (mouse + touch)
+    // On-screen buttons
+    // Mouse uses pointer events. Touch uses touchstart/touchend with preventDefault:
+    // that is what stops the phone from selecting text, opening the copy menu
+    // and waiting to see if it is a double-tap zoom (the "delay").
+    var NO_SCROLL = { passive: false };
+
     document.querySelectorAll('.cabinet .key').forEach(function (btn) {
         var key = btn.dataset.key;
-        function down(e) {
-            e.preventDefault();
-            // keep receiving this finger's events even if it slides a little off the button
-            if (btn.setPointerCapture) btn.setPointerCapture(e.pointerId);
+        var fingers = 0;
+
+        function press() {
             btn.classList.add('pressed');
             if (key === 'left' || key === 'right') { if (!focused) setFocus(true); if (state !== 'play') start(); input[key] = true; }
             else if (key === 'start') primary();
             else if (key === 'esc') { state = 'title'; setFocus(false); }
         }
-        function up() {
+        function release() {
             btn.classList.remove('pressed');
             if (key === 'left' || key === 'right') input[key] = false;
         }
-        btn.addEventListener('pointerdown', down);
-        btn.addEventListener('pointerup', up);
-        btn.addEventListener('pointerleave', up);
-        btn.addEventListener('pointercancel', up);
+
+        // Touch (phones)
+        btn.addEventListener('touchstart', function (e) {
+            e.preventDefault();
+            fingers += e.changedTouches.length;
+            press();
+        }, NO_SCROLL);
+        function touchEnd(e) {
+            e.preventDefault();
+            fingers = Math.max(0, fingers - e.changedTouches.length);
+            if (!fingers) release();
+        }
+        btn.addEventListener('touchend', touchEnd, NO_SCROLL);
+        btn.addEventListener('touchcancel', touchEnd, NO_SCROLL);
+
+        // Mouse (desktop)
+        btn.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') { e.preventDefault(); press(); } });
+        btn.addEventListener('pointerup', function (e) { if (e.pointerType === 'mouse') release(); });
+        btn.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') release(); });
     });
+
+    // Tapping the game screen on a phone: same idea, no selection or zoom delay
+    canvas.addEventListener('touchstart', function (e) { e.preventDefault(); canvas.focus(); primary(); }, NO_SCROLL);
 
     // Long-press on mobile opens the context/copy menu: block it inside the cabinet
     var cabinet = canvas.closest('.cabinet');
