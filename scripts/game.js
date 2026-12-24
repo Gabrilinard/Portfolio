@@ -338,6 +338,8 @@
         var key = btn.dataset.key;
         function down(e) {
             e.preventDefault();
+            // keep receiving this finger's events even if it slides a little off the button
+            if (btn.setPointerCapture) btn.setPointerCapture(e.pointerId);
             btn.classList.add('pressed');
             if (key === 'left' || key === 'right') { if (!focused) setFocus(true); if (state !== 'play') start(); input[key] = true; }
             else if (key === 'start') primary();
@@ -352,6 +354,11 @@
         btn.addEventListener('pointerleave', up);
         btn.addEventListener('pointercancel', up);
     });
+
+    // Long-press on mobile opens the context/copy menu: block it inside the cabinet
+    var cabinet = canvas.closest('.cabinet');
+    cabinet.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    cabinet.addEventListener('selectstart', function (e) { e.preventDefault(); });
 
     window.addEventListener('blur', function () { setFocus(false); });
 
