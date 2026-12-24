@@ -1,0 +1,58 @@
+/* =========================================================
+   RESPONSIVE — breakpoints
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero > * { min-width: 0; }
+    .cabinet { justify-self: start; }
+    .about { grid-template-columns: 220px 1fr; }
+}
+
+@media (max-width: 960px) {
+    .sidebar { transform: translateX(-100%); transition: transform .3s steps(6); box-shadow: 10px 0 40px rgba(0, 0, 0, .6); }
+    .sidebar.open { transform: none; }
+    .shell { margin-left: 0; }
+
+    .menu-btn { display: block; }
+    .ticker { display: none; }
+    .status { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+
+    .cabinet { justify-self: center; }
+    .about, .contact { grid-template-columns: 1fr; }
+    .portrait { max-width: 260px; margin: 0 auto; }
+    .contact-pic { width: 100%; max-width: 240px; justify-self: center; }
+
+    .boot-body { grid-template-columns: 1fr; gap: 24px; }
+    .boot-body::before, .boot-screen { display: none; }
+    .boot-right { grid-column: 1; grid-row: 2; }
+    .boot-title { margin-bottom: 24px; }
+}
+
+@media (max-width: 600px) {
+    body { font-size: 20px; }
+    main { padding: 0 16px; }
+    .topbar { padding: 0 14px; gap: 12px; font-size: 10px; letter-spacing: 1px; }
+
+    .hero { min-height: auto; padding-top: 30px; }
+    .stat { flex: 1 1 100%; }
+    .lead { font-size: 21px; }
+    .section { padding-top: 70px; }
+
+    .saves, .achievements, .inv-grid { grid-template-columns: 1fr; }
+    .ach { grid-template-columns: 46px 1fr; }
+    .ach-ico { width: 46px; height: 46px; font-size: 22px; }
+    .ach-state, .quest::before { display: none; }
+    .quest, .contact { padding: 20px 16px; }
+    .quest-head { padding-right: 0; }
+
+    .cabinet { padding: 0 10px 12px; }
+    .marquee { margin: 0 -10px 12px; }
+    .key { min-width: 40px; height: 36px; }
+    .key-wide { min-width: 76px; }
+
+    .boot { padding: 18px 20px; }
+    .boot-menu button { font-size: 12px; }
+    .toasts { left: 12px; right: 12px; }
+    .toast { min-width: 0; max-width: none; }
+}

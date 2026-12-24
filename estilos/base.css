@@ -1,0 +1,90 @@
+@charset "UTF-8";
+/* =========================================================
+   BASE — design tokens, reset, global effects
+   ========================================================= */
+
+:root {
+    --bg: #07061a;
+    --bg-2: #0d0b2b;
+    --panel: rgba(16, 13, 48, 0.72);
+    --line: rgba(126, 249, 255, 0.22);
+    --cyan: #7ef9ff;
+    --pink: #ff5fd2;
+    --purple: #a66bff;
+    --yellow: #ffd84d;
+    --green: #6bff8f;
+    --red: #ff4d6d;
+    --text: #d9e4ff;
+    --muted: #8b93c7;
+    --ink: #06102a;
+    --side-w: 250px;
+    --top-h: 48px;
+    --pixel: 'Press Start 2P', monospace;
+    --silk: 'Silkscreen', 'Press Start 2P', monospace;
+    --mono: 'VT323', ui-monospace, monospace;
+    --scanlines: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--top-h) + 20px); }
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 80% 10%, rgba(166, 107, 255, .18), transparent 55%),
+        radial-gradient(ellipse at 10% 90%, rgba(61, 214, 230, .10), transparent 50%),
+        linear-gradient(180deg, var(--bg), var(--bg-2));
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 22px;
+    line-height: 1.35;
+    overflow-x: hidden;
+}
+body.boot-open { overflow: hidden; }
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+::selection { background: var(--pink); color: #000; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--purple); border: 2px solid var(--bg); }
+:focus-visible { outline: 2px dashed var(--yellow); outline-offset: 3px; }
+
+/* ---------- Global FX ---------- */
+#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+.crt {
+    position: fixed; inset: 0; z-index: 900; pointer-events: none;
+    background: var(--scanlines), radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, .55));
+    animation: flicker 6s infinite steps(1);
+}
+@keyframes flicker { 98% { opacity: .85; } }
+
+.blink, .caret { animation: blink 1s steps(1) infinite; }
+.caret { color: var(--cyan); }
+@keyframes blink { 50% { opacity: 0; } }
+
+.led {
+    display: inline-block; width: 8px; height: 8px; margin-right: 6px; vertical-align: middle;
+    background: var(--green); box-shadow: 0 0 8px var(--green);
+    animation: blink 1.6s steps(1) infinite;
+}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s, transform .6s; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Konami cheat ---------- */
+body.cheat { animation: hue 3s linear infinite; }
+@keyframes hue { to { filter: hue-rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+}

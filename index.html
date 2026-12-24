@@ -1,189 +1,278 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>gabrilinard</title>
-    <link rel="stylesheet" href="estilos/style.css">
-    <link rel="stylesheet" href="mq.style.css">
-    <link rel="shortcut icon" href="../Portfolio/Imagens/portfolio.png" type="image/x-icon">
+    <title>Gabriel Linard // Player 01</title>
+    <meta name="description" content="Gabriel Linard — Full Stack Developer and Software Engineer. Portfolio in arcade mode.">
+    <link rel="shortcut icon" href="Imagens/portfolio.png" type="image/x-icon">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="estilos/base.css">
+    <link rel="stylesheet" href="estilos/components.css">
+    <link rel="stylesheet" href="estilos/layout.css">
+    <link rel="stylesheet" href="estilos/boot.css">
+    <link rel="stylesheet" href="estilos/hero.css">
+    <link rel="stylesheet" href="estilos/sections.css">
+    <link rel="stylesheet" href="estilos/responsive.css">
 </head>
 <body>
-    <nav>
-        <div class="nav-icons">
-            <a href="https://www.linkedin.com/in/gabriel-linard-380458268" target="_blank"><img src="Imagens/fotolinkedin.png" alt="linkdln.png" style="background-color: white; padding: 2px; border-radius: 50%;"></a>
-            <a href="https://wa.me/+5586994273418"><img src="Imagens/wpp.png" alt="whatsapppng" style="background-color: white; padding: 2px; border-radius: 50%;"></a>
-            <a href="https://instagram.com/gabrilinard?igshid=MzRlODBiNWFlZA==" target="_blank"><img src="Imagens/insta.png" alt="instapng" style="padding: 2px; background-color: rgba(255, 255, 255, 0.997); border-radius: 50%;"></a>
-            <a href="https://github.com/Gabrilinard" target="_blank"><img src="Imagens/github.pmg.png" alt="githubpng" style="padding: 2px; background-color: rgba(255, 255, 255, 0.997); border-radius: 50%;"></a>
-        </div>
-        <div class="nav-curriculo">
-            <span class="curriculo-label">Currículo:</span>
-            <a href="Imagens/Currículo_Gabriel.pdf" target="_blank" class="curriculo-link">
-                <img src="Imagens/caderno.png" alt="curriculo" class="curriculo-icon">
-            </a>
-        </div>
-</nav>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="crt" aria-hidden="true"></div>
 
-            <header>
-                <div class="principal">
-                    <picture>
-                        <img src="Imagens/801a045e-51ac-4970-8862-74fbf085f4b8.jpg" alt="ftpretoembranco" id="imgprincipal"> 
-                    </picture>
-            
-            
-            <div id="div3">
-                <h1>
-                    <span class="intro-greeting">Nice to meet you!</span><br>
-                    <span class="intro-name">I'm <b class="b1">Gabriel Linard</b></span>
-                </h1>
-                <p>I'm an 8th-semester Software Engineering student at iCEV, in Teresina, Piauí, who enjoys turning ideas into working products — from React and Next.js interfaces to Python and Django backends and data pipelines. Since September 2025, I've worked as an intern developer at SEPLAN, the State Secretariat of Planning of Piauí, contributing to government platforms that support public investment planning and participatory budgeting. I'm also a co-author of a paper published at ENUCOMPI analyzing cybercrime trends in Piauí with Python data analysis libraries under the CRISP-DM methodology, and in separate academic projects I've applied supervised machine learning — decision trees and Bayesian networks — to real prediction problems. Beyond academics, I also take on freelance work: Python automations for web scraping and data collection, Power BI dashboards for data visualization, and full websites built end to end. This portfolio highlights some of that work — take a look around.</p>
-            </div>  
+    <!-- ============ TITLE SCREEN ============ -->
+    <div id="boot" class="boot" role="dialog" aria-label="Title screen">
+        <div class="boot-top">
+            <span>PLAY ▶</span>
+            <span class="boot-clock">P1 <span data-playtime>0:00:00</span></span>
         </div>
-    </header>
-            
-    <hr class="reveal-on-scroll">
-
-                <div id="skills" class="reveal-on-scroll">
-                        <div><h1>JavaScript</h1><p>1 Year Experience</p></div>
-                        <div><h1>Tailwind CSS</h1><p>1 Year Experience</p></div>
-                        <div><h1>React</h1><p>1 Year Experience</p></div>
-                        <div><h1>NextJS</h1><p>1 Year Experience</p></div>
-                        <div><h1>Mantine</h1><p>1 Year Experience</p></div>
-                        <div><h1>Python</h1><p>1 Year Experience</p></div>
-                        <div><h1>Django</h1><p>1 Year Experience</p></div>
-                        <div><h1>Power BI</h1><p>2 Years Knowledge</p></div>
-                        <div><h1>SQL</h1><p>1 Year Experience</p></div>
-
-        </div>
-
-        <aside>
-            <div id="tabela2" class="reveal-on-scroll">
-                    <div>
-                        <h1><b class="b3">Projects</b></h1>
-                    </div>
+        <div class="boot-body">
+            <div class="boot-left">
+                <p class="boot-kicker">GABRIEL LINARD</p>
+                <h1 class="boot-title">FULL STACK<br>DEVELOPER</h1>
+                <ul class="boot-menu" id="bootMenu">
+                    <li><button data-go="inicio" data-desc="Start the run from the beginning: hero, mini-game and stats.">START GAME</button></li>
+                    <li><button data-go="projetos" data-desc="Save files: web apps, published papers, ML reports and games.">PROJECTS</button></li>
+                    <li><button data-go="experiencia" data-desc="Active quests: SEPLAN (Piauí Government) and Seu Canto Imobiliária.">EXPERIENCE</button></li>
+                    <li><button data-go="contato" data-desc="Co-op mode. Invite this player to your team.">CONTACT</button></li>
+                </ul>
             </div>
+            <div class="boot-right">
+                <div class="boot-screen" aria-hidden="true">
+                    <span class="moon"></span>
+                    <span class="b b1"></span><span class="b b2"></span><span class="b b3"></span>
+                    <span class="b b4"></span><span class="b b5"></span><span class="b b6"></span>
+                    <span class="ufo"></span>
+                    <span class="boot-score">1P 00008</span>
+                </div>
+                <h2 class="boot-desc-title" id="bootDescTitle"></h2>
+                <p class="boot-desc" id="bootDesc"></p>
+            </div>
+        </div>
+        <div class="boot-foot">
+            <span>↑↓ NAVIGATE&nbsp;&nbsp;ENTER SELECT</span>
+            <span class="blink">PRESS START</span>
+        </div>
+    </div>
 
-            <p id="projects-note" class="reveal-on-scroll">
-                Projects marked with a <span class="star-icon" aria-hidden="true">★</span> are the ones I personally consider my highlights.
-                Some of these projects are personal initiatives, while others were developed for university coursework —
-                for example, Samba Heads Game includes a few real company names/logos that are not licensed for commercial use;
-                they were added purely for thematic purposes, since this was strictly a college assignment.
-            </p>
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+        <p class="side-title"><span>◢</span> NAVIGATION</p>
+        <nav class="side-nav" aria-label="Sections">
+            <a href="#inicio" data-sec="inicio"><span class="n">00</span> START</a>
+            <a href="#sobre" data-sec="sobre"><span class="n">01</span> ABOUT</a>
+            <a href="#experiencia" data-sec="experiencia"><span class="n">02</span> EXPERIENCE</a>
+            <a href="#projetos" data-sec="projetos"><span class="n">03</span> PROJECTS</a>
+            <a href="#skills" data-sec="skills"><span class="n">04</span> TOOLS</a>
+            <a href="#conquistas" data-sec="conquistas"><span class="n">05</span> ACHIEVEMENTS</a>
+            <a href="#contato" data-sec="contato"><span class="n">06</span> CONTACT</a>
+        </nav>
 
-            <div id="imagens" class="reveal-on-scroll">
-                <div class="project-card">
-                    <a href="https://github.com/Gabrilinard/fisiopilattes" target="_blank" class="project-image"><img src="Imagens/agendeaqui.png" alt="scheduling-app"></a>
-                    <h1>SCHEDULING FOR HEALTH PROFESSIONALS<span class="star-icon" aria-hidden="true">★</span></h1>
-                </div>
-                <div class="project-card">
-                    <a href="https://sol.sbc.org.br/index.php/enucompi/article/view/35672" target="_blank" class="project-image"><img src="Imagens/crimecibernetico.png" alt="imagem_crime_cibernético"></a>
-                    <h1>CYBERCRIMES IN PIAUÍ (2019-2022)<span class="star-icon" aria-hidden="true">★</span></h1>
-                </div>
-                <div class="project-card">
-                    <a href="Imagens/arvore-decisao.pdf" target="_blank" class="project-image"><img src="Imagens/arvoredecisao.png" alt="decision-tree-report"></a>
-                    <h1>DECISION TREE ANALYSIS<span class="star-icon" aria-hidden="true">★</span></h1>
-                </div>
-                <div class="project-card">
-                    <a href="Imagens/redes-bayesianas.pdf" target="_blank" class="project-image"><img src="Imagens/redebayesiana.png" alt="bayesian-network-report"></a>
-                    <h1>BAYESIAN NETWORK ANALYSIS<span class="star-icon" aria-hidden="true">★</span></h1>
-                </div>
-                <div class="project-card">
-                    <a href="https://github.com/Gabrilinard/Synapsee" target="_blank" class="project-image"><img src="Imagens/Captura%20de%20Tela%20(28).png" alt="mapamental2"></a>
-                    <h1>TEA WEBSITE</h1>
-                </div>
-                <div class="project-card">
-                    <a href="https://youtu.be/tJ0NGpGNijA?si=srsulBTSLmaVCmOE" target="_blank" class="project-image"><img src="Imagens/Captura de Tela (87).png" alt="mapamental3"></a>
-                    <h1>WEBSCRAPING WITH PYTHON</h1>
-                </div>
-                <div class="project-card">
-                    <a href="https://meek-basbousa-d48605.netlify.app" target="_blank" class="project-image"><img src="Imagens/Captura de Tela (2).png" alt="mapamental4"></a>
-                    <h1>SECRET WORD GAME</h1>
-                </div>
-                <div class="project-card">
-                    <a href="Imagens/rfid-hu.pdf" target="_blank" class="project-image"><img src="Imagens/remedios.png" alt="rastreabilidade-medicamentos"></a>
-                    <h1>MEDICATION TRACEABILITY IN HOSPITAL LOGISTICS</h1>
-                </div>
-                <div class="project-card">
-                    <a href="Imagens/samba-heads-gdd.html" target="_blank" class="project-image"><img src="Imagens/sambaheads.png" alt="samba-heads-game"></a>
-                    <h1>SAMBA HEADS GAME</h1>
+        <div class="radar" aria-hidden="true">
+            <span class="sweep"></span><span class="blip"></span><span class="blip blip2"></span>
+        </div>
+        <p class="side-progress">MAP EXPLORED <b id="explored">0%</b></p>
+
+        <a class="cta-cut" href="Currículo_Gabriel.pdf" target="_blank" rel="noopener">▸ DOWNLOAD<br>SAVE FILE (CV)</a>
+
+        <div class="side-bottom">
+            <button class="link-btn" id="openBoot">◂ TITLE SCREEN</button>
+            <button class="link-btn" id="soundToggle" aria-pressed="false">♪ SOUND: OFF</button>
+        </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <div class="shell">
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+            <p class="status"><span class="led"></span> SHIP GL-08 // SYSTEMS ONLINE<span class="caret">_</span></p>
+            <div class="ticker" aria-hidden="true">
+                <div class="ticker-track">
+                    <span>PILOT: GABRIEL ◆ FULL STACK ◆ NEXT.JS ◆ DJANGO ◆ POSTGRESQL ◆ DATA ◆ LEVEL UP EVERY DAY ◆</span>
+                    <span>PILOT: GABRIEL ◆ FULL STACK ◆ NEXT.JS ◆ DJANGO ◆ POSTGRESQL ◆ DATA ◆ LEVEL UP EVERY DAY ◆</span>
                 </div>
             </div>
+            <p class="playtime">P1 <span data-playtime>0:00:00</span></p>
+        </header>
 
-            <div id="tabela3" class="reveal-on-scroll">
-                    <div>
-                        <h1><b class="b3">Experience</b></h1>
-                    </div>
-            </div>
-
-            <div id="experiencias" class="reveal-on-scroll">
-                <div class="experience-card">
-                    <div class="experience-header">
-                        <h1>State Secretariat of Planning of Piauí</h1>
-                        <span class="experience-period">Since September 2025</span>
-                    </div>
-                    <div class="experience-row">
-                        <span class="experience-label">Company</span>
-                        <span class="experience-value">SEPLAN — Secretaria de Estado do Planejamento</span>
-                    </div>
-                    <div class="experience-row">
-                        <span class="experience-label">Role</span>
-                        <span class="experience-value">Intern Developer</span>
-                    </div>
-                    <div class="experience-row">
-                        <span class="experience-label">Projects</span>
-                        <span class="experience-value">Diálogos, GIP, OPA, Pacto pela Economia, Balanços</span>
-                    </div>
-                    <p class="experience-description">
-                        I take part in government projects and systems as an intern developer, contributing to platforms such as
-                        Diálogos (Diálogos pelo Piauí), GIP (Public Investment Management), OPA (Participatory Budget),
-                        Pacto pela Economia (Economic Pact) and Balanços (fiscal/financial reports).
+        <main>
+            <!-- ===== 00 HERO ===== -->
+            <section id="inicio" class="hero">
+                <div class="hero-text">
+                    <p class="hello"><span id="typed"></span><span class="caret">_</span></p>
+                    <h1 class="glitch" data-text="Gabriel Linard">Gabriel Linard</h1>
+                    <p class="role">&lt; Full Stack Developer · Software Engineer /&gt;</p>
+                    <p class="lead">
+                        I turn ideas into working products — from React and Next.js interfaces
+                        to Django and PostgreSQL backends, plus Python automations and data analysis.
                     </p>
-                </div>
-            </div>
-        </aside>
-    </main>
-
-
-
-    <footer>
-        <div id="geral" class="reveal-on-scroll">
-            <div id="img">
-                <h1>CONTACT</h1>
-                <p>If you have any questions, or if I can help with your project in any way, please contact me through one of these networks so we can exchange ideas!</p>
-                    <div class="imgs">
-                        <a href="https://github.com/Gabrilinard" target="_blank"><img src="Imagens/github.pmg.png" alt="githubpng" style="background-color: white; padding: 2px; border-radius: 50%;"></a>
-                        <a href="https://wa.me/+5586994273418" target="_blank"><img src="Imagens/wpp.png" alt="whatsapppng" style="background-color: white; padding: 2px; border-radius: 50%"></a>
-                        <a href="https://instagram.com/gabrilinard?igshid=MzRlODBiNWFlZA==" target="_blank"><img src="Imagens/insta.png" alt="instapng" style="padding: 2px; background-color: rgba(255, 255, 255, 0.997); border-radius: 50%;"></a>
-                        <a href="https://www.linkedin.com/in/gabriel-linard-380458268" target="_blank"><img src="Imagens/fotolinkedin.png" alt="linkdln.png" style="background-color: white; padding: 2px; border-radius: 50%;"></a>
+                    <ul class="chips">
+                        <li>Next.js</li><li>React</li><li>TypeScript</li><li>Django</li><li>PostgreSQL</li><li>Docker</li><li>Python</li><li>Power BI</li>
+                    </ul>
+                    <div class="stat-row">
+                        <div class="stat"><b>&lt;/&gt;</b><span>Intern Dev<br>@ SEPLAN</span></div>
+                        <div class="stat"><b>⌂</b><span>Full Stack<br>@ Seu Canto</span></div>
+                        <div class="stat"><b>◆</b><span>Teresina, PI<br>Brazil</span></div>
                     </div>
-
-            </div>  
-            <div class="footer">
-                    <img src="Imagens/c2327102-eb9b-41d3-85e4-4618eca63b3a.jpg" alt="fotoextra" class="imgextra">
+                    <div class="hero-actions">
+                        <a href="#projetos" class="btn btn-primary">▶ VIEW PROJECTS</a>
+                        <a href="#contato" class="btn">✉ INVITE TO CO-OP</a>
+                    </div>
                 </div>
-            
-    </div> 
-        </footer>
 
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        var observer = new IntersectionObserver(function (entries, obs) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('in-view');
-                    obs.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.2
-        });
+                <div class="cabinet">
+                    <div class="marquee"><span>DEPLOY DASH</span></div>
+                    <div class="screen-wrap">
+                        <canvas id="game" width="256" height="224" tabindex="0"
+                                aria-label="Deploy Dash mini-game: collect commits, dodge bugs"></canvas>
+                    </div>
+                    <div class="controls">
+                        <div class="ctrl">
+                            <div class="keys">
+                                <button class="key" data-key="left" aria-label="Move left">◀</button>
+                                <button class="key" data-key="right" aria-label="Move right">▶</button>
+                            </div>
+                            <small>MOVE</small>
+                        </div>
+                        <div class="ctrl"><button class="key key-wide" data-key="start">ENTER</button><small>START</small></div>
+                        <div class="ctrl"><button class="key" data-key="esc">ESC</button><small>EXIT</small></div>
+                    </div>
+                    <p class="cab-hint">click the screen to play</p>
+                </div>
+            </section>
 
-        document.querySelectorAll('.reveal-on-scroll').forEach(function (el) {
-            observer.observe(el);
-        });
-    });
-</script>
+            <!-- ===== 01 ABOUT ===== -->
+            <section id="sobre" class="section">
+                <h2 class="sec-title"><span class="sec-n">01</span> CHARACTER SHEET</h2>
+                <div class="about reveal">
+                    <div class="portrait">
+                        <div class="portrait-frame">
+                            <img src="Imagens/801a045e-51ac-4970-8862-74fbf085f4b8.jpg" alt="Gabriel Linard">
+                        </div>
+                        <p class="portrait-tag">PLAYER 01</p>
+                    </div>
+                    <div>
+                        <dl class="attrs">
+                            <div><dt>NAME</dt><dd>Gabriel Linard</dd></div>
+                            <div><dt>CLASS</dt><dd>Full Stack Developer</dd></div>
+                            <div><dt>GUILD</dt><dd>B.Sc. Software Engineering — iCEV</dd></div>
+                            <div><dt>BASE</dt><dd>Teresina, Piauí</dd></div>
+                            <div><dt>MAIN QUEST</dt><dd>Intern Dev @ SEPLAN</dd></div>
+                            <div><dt>SIDE QUEST</dt><dd>Full Stack @ Seu Canto</dd></div>
+                        </dl>
+                        <div class="dialog">
+                            <p class="dialog-name">GABRIEL</p>
+                            <p>I'm a full stack developer with a degree in Software Engineering from iCEV, in Teresina, Piauí. I have professional experience building web systems for the public sector at SEPLAN, the State Secretariat of Planning of Piauí, and on SeuCanto, a multi-tenant real estate SaaS platform — working with React and Next.js on the front-end and Django and PostgreSQL on the back-end.</p>
+                            <p>For my final thesis, I built Agende Aqui end to end: a health appointment scheduling platform made with React, Node.js and MySQL, evaluated with patients and health professionals and published as a scientific paper. I'm also a co-author of a paper published at ENUCOMPI on cybercrime trends in Piauí.</p>
+                            <p>I also have experience with Python automations, web scraping and data analysis with Power BI and SQL, plus personal projects developed throughout my degree. I'm curious by nature and enjoy turning ideas into working products, always learning new tools and approaches along the way.</p>
+                            <span class="dialog-next" aria-hidden="true">▼</span>
+                        </div>
+                        <div class="perks">
+                            <div class="perk">
+                                <p class="label">EDUCATION</p>
+                                <ul>
+                                    <li><b>B.Sc. Software Engineering</b><span>iCEV — Instituto de Ensino Superior · 03/2023 – 12/2026</span></li>
+                                    <li><b>High School</b><span>Escola Dom Bosco · completed 11/2022</span></li>
+                                </ul>
+                            </div>
+                            <div class="perk">
+                                <p class="label">CERTIFICATES</p>
+                                <ul>
+                                    <li><b>Curso em Vídeo</b><span>Algorithms, Java, Java OOP, JavaScript, HTML5 &amp; CSS3, MySQL</span></li>
+                                    <li><b>Udemy</b><span>React (hooks, router, API, projects)</span></li>
+                                    <li><b>Hashtag Treinamentos</b><span>Jornada Python</span></li>
+                                    <li><b>AWS</b><span>Cloud Developing</span></li>
+                                </ul>
+                            </div>
+                            <div class="perk">
+                                <p class="label">PASSIVE PERKS (SOFT SKILLS)</p>
+                                <ul class="gear">
+                                    <li>Teamwork</li><li>Problem solving</li><li>Eager to learn</li>
+                                    <li>Responsibility</li><li>Proactive</li><li>Resilient</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 02 EXPERIENCE (rendered from scripts/data.js) ===== -->
+            <section id="experiencia" class="section">
+                <h2 class="sec-title"><span class="sec-n">02</span> QUEST LOG</h2>
+                <div id="quests" class="quests"></div>
+            </section>
+
+            <!-- ===== 03 PROJECTS (rendered from scripts/data.js) ===== -->
+            <section id="projetos" class="section">
+                <h2 class="sec-title"><span class="sec-n">03</span> SAVE FILES</h2>
+                <p class="sys-note reveal">
+                    <b>// SYSTEM NOTE:</b> saves marked <span class="star">★ LEGENDARY</span> are the ones I personally consider my highlights.
+                    Some are personal initiatives, others were developed for university coursework — for example, Samba Heads Game includes
+                    a few real company names/logos that are not licensed for commercial use; they were added purely for thematic purposes,
+                    since this was strictly a college assignment.
+                </p>
+                <div class="filters reveal" role="group" aria-label="Filter projects">
+                    <button class="filter active" data-filter="all">ALL</button>
+                    <button class="filter" data-filter="legendary">★ LEGENDARY</button>
+                    <button class="filter" data-filter="web">WEB</button>
+                    <button class="filter" data-filter="data">DATA / ML</button>
+                    <button class="filter" data-filter="game">GAMES</button>
+                </div>
+                <div id="saves" class="saves"></div>
+            </section>
+
+            <!-- ===== 04 TOOLS (rendered from scripts/data.js) ===== -->
+            <section id="skills" class="section">
+                <h2 class="sec-title"><span class="sec-n">04</span> INVENTORY</h2>
+                <p class="sys-note reveal"><b>// LEGEND:</b> <span class="star">EQUIPPED</span> tools are in use in my current quests (jobs).</p>
+                <div id="inventory" class="inventory"></div>
+            </section>
+
+            <!-- ===== 05 ACHIEVEMENTS (rendered from scripts/data.js) ===== -->
+            <section id="conquistas" class="section">
+                <h2 class="sec-title"><span class="sec-n">05</span> ACHIEVEMENTS</h2>
+                <div id="achievements" class="achievements"></div>
+            </section>
+
+            <!-- ===== 06 CONTACT ===== -->
+            <section id="contato" class="section">
+                <h2 class="sec-title"><span class="sec-n">06</span> CO-OP MODE</h2>
+                <div class="contact reveal">
+                    <div>
+                        <p class="big">PLAYER 2 — <span class="blink">PRESS START</span></p>
+                        <p class="contact-text">If you have any questions, or if I can help with your project in any way, please contact me through one of these networks so we can exchange ideas!</p>
+                        <div class="contact-links">
+                            <a class="clink" href="https://www.linkedin.com/in/gabriel-linard-380458268" target="_blank" rel="noopener"><img src="Imagens/fotolinkedin.png" alt=""> LINKEDIN</a>
+                            <a class="clink" href="https://github.com/Gabrilinard" target="_blank" rel="noopener"><img src="Imagens/github.pmg.png" alt=""> GITHUB</a>
+                            <a class="clink" href="https://wa.me/+5586994273418" target="_blank" rel="noopener"><img src="Imagens/wpp.png" alt=""> WHATSAPP</a>
+                            <a class="clink" href="https://instagram.com/gabrilinard?igshid=MzRlODBiNWFlZA==" target="_blank" rel="noopener"><img src="Imagens/insta.png" alt=""> INSTAGRAM</a>
+                            <a class="clink clink-cv" href="Currículo_Gabriel.pdf" target="_blank" rel="noopener">⬇ RESUME (PDF)</a>
+                        </div>
+                    </div>
+                    <div class="contact-pic">
+                        <div class="portrait-frame alt">
+                            <img src="Imagens/c2327102-eb9b-41d3-85e4-4618eca63b3a.jpg" alt="Gabriel Linard" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="foot">
+                <p>THANKS FOR PLAYING</p>
+                <p class="foot-sub">© <span id="year"></span> GABRIEL LINARD · INSERT COIN TO CONTINUE · <span class="hint">psst… try the konami code</span></p>
+            </footer>
+        </main>
+    </div>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <script src="scripts/data.js"></script>
+    <script src="scripts/render.js"></script>
+    <script src="scripts/fx.js"></script>
+    <script src="scripts/ui.js"></script>
+    <script src="scripts/game.js"></script>
 </body>
 </html>

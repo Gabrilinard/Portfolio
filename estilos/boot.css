@@ -1,0 +1,73 @@
+/* =========================================================
+   BOOT — "press start" title screen
+   ========================================================= */
+
+.boot {
+    position: fixed; inset: 0; z-index: 1000;
+    display: flex; flex-direction: column; justify-content: space-between; padding: 24px 5vw;
+    background: radial-gradient(ellipse at center, #121040, #05040f);
+    transition: opacity .5s, transform .5s, visibility .5s;
+}
+.boot::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: var(--scanlines); }
+.boot.hidden { opacity: 0; visibility: hidden; transform: scale(1.06); }
+
+.boot-top, .boot-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--silk); font-size: 13px; letter-spacing: 2px; color: var(--muted);
+}
+.boot-clock, .boot-foot .blink { color: var(--yellow); }
+
+.boot-body {
+    display: grid; grid-template-columns: 1fr 1px 1fr; gap: 5vw; align-items: center;
+    width: 100%; max-width: 1100px; margin: 0 auto;
+}
+.boot-body::before { content: ''; grid-column: 2; grid-row: 1; height: 70%; background: var(--line); }
+.boot-left { grid-column: 1; grid-row: 1; }
+.boot-right { grid-column: 3; grid-row: 1; }
+
+.boot-kicker { font-family: var(--silk); font-size: 14px; letter-spacing: 6px; color: var(--muted); margin-bottom: 14px; }
+.boot-title {
+    font-family: var(--pixel); font-size: clamp(24px, 3.4vw, 44px); line-height: 1.25; color: #fff; margin-bottom: 40px;
+    text-shadow: 4px 4px 0 var(--purple), 0 0 24px rgba(166, 107, 255, .6);
+}
+
+.boot-menu { display: grid; gap: 6px; }
+.boot-menu button {
+    position: relative; width: 100%; text-align: left; padding: 12px 14px 12px 44px;
+    font-family: var(--pixel); font-size: 15px; transition: background .15s, color .15s;
+}
+.boot-menu button::before { content: '▶'; position: absolute; left: 14px; color: var(--yellow); opacity: 0; }
+.boot-menu button.sel { background: linear-gradient(90deg, rgba(255, 216, 77, .18), transparent); color: var(--yellow); }
+.boot-menu button.sel::before { opacity: 1; animation: nudge .6s steps(2) infinite; }
+@keyframes nudge { 50% { transform: translateX(4px); } }
+
+.boot-desc-title { font-family: var(--pixel); font-size: 13px; color: var(--yellow); margin: 26px 0 10px; }
+.boot-desc { min-height: 2.8em; }
+
+/* ---------- Mini night-city scene ---------- */
+.boot-screen {
+    position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+    border: 2px solid var(--line); background: linear-gradient(180deg, #121a4a, #1d1550 70%, #2a1450);
+}
+.boot-score { position: absolute; top: 10px; left: 12px; font-family: var(--pixel); font-size: 10px; color: #fff; }
+.moon { position: absolute; top: 14%; right: 12%; width: 30px; height: 30px; border-radius: 50%; background: #f4f0ff; box-shadow: 0 0 30px #fff; }
+
+.b {
+    position: absolute; bottom: 0; border-top: 2px solid #2a3570; background-color: #1a2350;
+    background-image: radial-gradient(var(--yellow) 1.2px, transparent 1.6px);
+    background-size: 14px 16px; background-position: 4px 6px;
+}
+.b:nth-of-type(even) { background-color: #172048; }
+.b1 { left: 2%;  width: 13%; height: 45%; }
+.b2 { left: 17%; width: 10%; height: 62%; }
+.b3 { left: 30%; width: 18%; height: 38%; }
+.b4 { left: 51%; width: 9%;  height: 70%; }
+.b5 { left: 63%; width: 16%; height: 50%; }
+.b6 { left: 82%; width: 16%; height: 58%; }
+
+.ufo {
+    position: absolute; top: 34%; left: -10%; width: 22px; height: 8px; border-radius: 50% 50% 30% 30%;
+    background: var(--pink); box-shadow: 0 0 10px var(--pink); animation: fly 7s linear infinite;
+}
+.ufo::before { content: ''; position: absolute; left: 6px; top: -5px; width: 10px; height: 6px; border-radius: 6px 6px 0 0; background: var(--cyan); }
+@keyframes fly { 50% { top: 26%; } 100% { left: 110%; } }

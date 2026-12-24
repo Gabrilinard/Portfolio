@@ -1,0 +1,75 @@
+/* =========================================================
+   COMPONENTS — reusable pieces (buttons, chips, tags, frames,
+   dialog box, notes, toasts)
+   ========================================================= */
+
+/* ---------- Buttons ---------- */
+.btn {
+    font-family: var(--pixel); font-size: 10px; text-decoration: none; padding: 14px 18px;
+    border: 2px solid var(--text); box-shadow: 4px 4px 0 rgba(217, 228, 255, .25);
+    transition: transform .1s, box-shadow .1s, color .15s, border-color .15s;
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--pink); border-color: var(--pink); color: var(--pink); }
+.btn:active { transform: translate(4px, 4px); box-shadow: none; }
+.btn-primary { background: var(--yellow); border-color: var(--yellow); color: #1a1030; box-shadow: 4px 4px 0 #b3861a; }
+.btn-primary:hover { background: #ffe680; border-color: #ffe680; color: #1a1030; box-shadow: 6px 6px 0 #b3861a; }
+
+.link-btn { text-align: left; font-family: var(--silk); font-size: 11px; letter-spacing: 1px; color: var(--muted); padding: 4px 2px; }
+.link-btn:hover { color: var(--yellow); }
+
+/* ---------- Chips & tags ---------- */
+.chips, .gear { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li, .gear li {
+    font-family: var(--silk); font-size: 12px; padding: 6px 10px;
+    border: 1px solid rgba(217, 228, 255, .4); background: rgba(255, 255, 255, .03);
+    transition: transform .15s, color .15s, border-color .15s, box-shadow .15s;
+}
+.chips li:hover, .gear li:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-2px); box-shadow: 0 3px 0 var(--cyan); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font-size: 16px; padding: 1px 7px; border: 1px solid rgba(217, 228, 255, .25); color: var(--muted); }
+
+.label { font-family: var(--pixel); font-size: 9px; color: var(--pink); margin: 20px 0 10px; }
+
+/* ---------- Pixel portrait frame ---------- */
+.portrait-frame {
+    position: relative; padding: 8px; background: #120d33;
+    border: 3px solid var(--cyan); box-shadow: 6px 6px 0 var(--purple), 0 0 30px rgba(126, 249, 255, .25);
+}
+.portrait-frame img { width: 100%; aspect-ratio: 1; object-fit: cover; filter: contrast(1.1) saturate(1.1); }
+.portrait-frame::after { content: ''; position: absolute; inset: 8px; pointer-events: none; background: var(--scanlines); }
+.portrait-frame.alt { border-color: var(--pink); box-shadow: -6px 6px 0 var(--cyan), 0 0 30px rgba(255, 95, 210, .25); }
+
+/* ---------- RPG dialog box ---------- */
+.dialog {
+    position: relative; padding: 30px 26px 26px; background: rgba(6, 6, 20, .85);
+    border: 3px solid #fff; box-shadow: 0 0 0 3px #000, 0 0 0 6px var(--purple);
+}
+.dialog p + p { margin-top: 14px; }
+.dialog-name {
+    position: absolute; top: -16px; left: 18px; padding: 6px 10px;
+    font-family: var(--pixel); font-size: 10px; background: var(--purple); color: #fff; border: 2px solid #fff;
+}
+.dialog-next { position: absolute; right: 16px; bottom: 6px; color: var(--yellow); animation: bob .8s steps(2) infinite; }
+@keyframes bob { 50% { transform: translateY(4px); } }
+
+/* ---------- System note ---------- */
+.sys-note {
+    padding: 16px 18px; margin-bottom: 22px; font-size: 20px; color: var(--muted);
+    border: 1px dashed rgba(255, 216, 77, .4); background: rgba(255, 216, 77, .04);
+}
+.sys-note b { color: var(--yellow); font-weight: normal; }
+.star { color: var(--yellow); }
+
+/* ---------- Toasts ---------- */
+.toasts { position: fixed; right: 18px; bottom: 18px; z-index: 950; display: grid; gap: 10px; }
+.toast {
+    display: flex; align-items: center; gap: 12px; min-width: 260px; max-width: 340px; padding: 12px 14px;
+    background: #0c0a26; border: 2px solid var(--yellow); box-shadow: 4px 4px 0 #000, 0 0 20px rgba(255, 216, 77, .25);
+    animation: toastIn .35s steps(5), toastOut .35s steps(5) 3.2s forwards;
+}
+.toast .t-ico { font-size: 24px; }
+.toast b { display: block; font-family: var(--pixel); font-size: 8px; color: var(--yellow); margin-bottom: 4px; }
+.toast span { font-size: 18px; }
+@keyframes toastIn { from { transform: translateX(120%); } }
+@keyframes toastOut { to { transform: translateX(130%); opacity: 0; } }
