@@ -23,7 +23,11 @@
     .portrait { max-width: 260px; margin: 0 auto; }
     .contact-pic { width: 100%; max-width: 240px; justify-self: center; }
 
-    .boot-body { grid-template-columns: 1fr; gap: 24px; }
+    .boot-body { grid-template-columns: 1fr; gap: 24px; text-align: center; }
+    .boot-menu button { text-align: center; padding: 12px 14px; }
+    .boot-menu button::before { position: static; margin-right: 10px; }
+    .boot-menu button:not(.sel)::before { display: none; }
+    .boot-menu button.sel { background: linear-gradient(90deg, transparent, rgba(255, 216, 77, .18), transparent); }
     .boot-body::before, .boot-screen { display: none; }
     .boot-right { grid-column: 1; grid-row: 2; }
     .boot-title { margin-bottom: 24px; }
