@@ -31,7 +31,7 @@ window.PORTFOLIO_DATA = {
             kind: 'SIDE QUEST · FREELANCE',
             company: 'Seu Canto Imobiliária',
             role: 'Full Stack Developer (Freelancer)',
-            period: 'SEP 2026 → NOW',
+            period: 'SEP 2026 → NOW · REMOTE',
             summary: 'Development of SeuCanto, a multi-tenant real estate SaaS platform where each agency has its own subdomain and isolated data.',
             missions: [
                 'Financial module: bank account screens with per-bank validation.',
@@ -154,6 +154,7 @@ window.PORTFOLIO_DATA = {
         { icon: '⌂', title: 'Contract Signed', text: 'Full stack freelancer on the SeuCanto real estate SaaS.' },
         { icon: '⌬', title: 'Machine Learner', text: 'Decision trees and Bayesian networks on real prediction problems.' },
         { icon: '⚙', title: 'Freelancer', text: 'Scraping automations, Power BI dashboards and full websites.' },
+        { icon: '⛨', title: 'Security Shield', text: 'ISO 27001 course for the EXIN ISFS information security certification.' },
         { icon: '?', title: '???', text: "Hidden achievement: your team's next project.", locked: true }
     ]
 };
